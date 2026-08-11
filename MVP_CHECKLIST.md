@@ -3,17 +3,17 @@
 ## Foundation
 
 [ ] Application loads offline
-[ ] IndexedDB works
-[ ] Data persists after closing browser
+[x] IndexedDB works
+[x] Data persists after closing browser
 [ ] Export works
 [ ] Import works
 
 ## Assets
 
-[ ] Create asset
+[x] Create asset
 [ ] Edit asset
 [ ] Delete/archive asset
-[ ] View asset history
+[x] View asset history
 
 ## Projects
 

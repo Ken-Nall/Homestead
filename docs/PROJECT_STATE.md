@@ -15,6 +15,8 @@ The project has foundational components in place but lacks core functionality. O
 - Asset repository with CRUD operations
 - Central state management store
 - Sample asset creation in entry point
+- Basic UI implementation (AssetViewer)
+- Development server setup
 
 ## Partial Functionality
 None
@@ -36,7 +38,7 @@ None
 
 ## Known Blockers
 1. Lack of project/task management prevents core functionality
-2. Missing UI components make the application unusable
+2. Limited UI components (only asset viewer implemented)
 3. No health/priority algorithms implemented
 
 ## Known Technical Debt

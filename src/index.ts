@@ -2,6 +2,7 @@ import { initDB } from './data/db';
 import AssetRepository from './data/repositories/AssetRepository';
 import { Asset } from './core/models/Asset';
 import store from './core/store';
+import { AssetViewer } from './ui/AssetViewer';
 
 async function main() {
   try {
@@ -36,3 +37,6 @@ async function main() {
 
 // Start application
 main();
+
+// Initialize UI
+new AssetViewer('assets-container');
