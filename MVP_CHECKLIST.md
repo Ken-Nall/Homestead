@@ -33,3 +33,10 @@
 [ ] No console errors
 [ ] Mobile usable
 [ ] Firefox tested
+
+## Documentation
+
+[x] PROJECT_STATE.md updated
+[x] CHANGE_LOG.MD updated
+[x] ARCHITECTURE_DECISION.md reviewed
+[x] Version information updated in all files

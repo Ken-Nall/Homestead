@@ -19,4 +19,6 @@ export async function initDB() {
   }
 }
 
-export default localforage;
+// Export configured instance
+export const db = localforage;
+export default db;
