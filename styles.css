@@ -1,0 +1,173 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+#app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Dashboard Styles */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.summary-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #3498db;
+}
+
+.summary-label {
+  font-size: 1rem;
+  color: #7f8c8d;
+}
+
+.health-bar, .status-bar, .priority-bar {
+  display: flex;
+  height: 20px;
+  margin: 10px 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.health-segment.critical { background-color: #e74c3c; }
+.health-segment.warning { background-color: #f39c12; }
+.health-segment.healthy { background-color: #2ecc71; }
+
+.status-segment.planned { background-color: #3498db; }
+.status-segment.active { background-color: #9b59b6; }
+.status-segment.completed { background-color: #2ecc71; }
+
+.priority-segment.high { background-color: #e74c3c; }
+.priority-segment.medium { background-color: #f39c12; }
+.priority-segment.low { background-color: #3498db; }
+
+.health-labels, .status-labels, .priority-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+.health-score {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  color: #2ecc71;
+  margin: 20px 0;
+}
+
+.health-trend {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.trend-label {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.deadlines-list {
+  list-style: none;
+  padding: 0;
+}
+
+.deadline-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.deadline-title {
+  font-weight: bold;
+}
+
+.deadline-date {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-button {
+  padding: 10px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.action-button:hover {
+  background-color: #2980b9;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-card {
+    padding: 15px;
+  }
+  
+  .summary-value {
+    font-size: 2rem;
+  }
+  
+  .health-score {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #app-container {
+    padding: 10px;
+  }
+  
+  .dashboard-card {
+    padding: 10px;
+  }
+  
+  .summary-value {
+    font-size: 1.8rem;
+  }
+  
+  .health-score {
+    font-size: 2rem;
+  }
+}

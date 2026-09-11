@@ -1,39 +1,69 @@
 import store from '../core/store';
 import { Asset } from '../core/models/Asset';
+import { AssetEditor } from './AssetEditor';
 
 export class AssetViewer {
   private container: HTMLElement;
+  private editorContainer: HTMLElement;
 
   constructor(containerId: string) {
-    const container = document.getElementById(containerId);
-    if (!container) {
+    this.container = document.getElementById(containerId) as HTMLElement;
+    if (!this.container) {
       throw new Error(`Container element with id '${containerId}' not found`);
     }
-    this.container = container;
-
-    // Subscribe to store updates
+    
+    // Create a container for the editor
+    this.editorContainer = document.createElement('div');
+    this.editorContainer.id = 'asset-editor-container';
+    this.container.appendChild(this.editorContainer);
+    
+    this.render();
     store.subscribe(this.render.bind(this));
   }
 
   private render() {
-    const state = store.getState();
-    this.container.innerHTML = '';
-
-    if (state.assets.length === 0) {
-      this.container.innerHTML = '<p>No assets found</p>';
-      return;
-    }
-
-state.assets.forEach((asset: Asset) => {
+    const assets = store.getState().assets || [];
+    
+    // Clear existing content but keep editor container
+    const assetsList = document.createElement('div');
+    assetsList.className = 'assets-list';
+    
+    assets.forEach((asset: Asset) => {
       const assetCard = document.createElement('div');
       assetCard.className = 'asset-card';
+      assetCard.dataset.id = asset.id;
       assetCard.innerHTML = `
         <h3>${asset.name}</h3>
-        <p><strong>Type:</strong> ${asset.type}</p>
-        <p><strong>Health:</strong> ${asset.health}%</p>
-        <p><strong>Property ID:</strong> ${asset.propertyId}</p>
+        <p>Type: ${asset.type}</p>
+        <p>Health: ${asset.health}%</p>
+        <p>Damage Points: ${asset.damagePoints}</p>
+        <p>Deferred Maintenance: ${asset.deferredMaintenancePoints}</p>
+        <button class="edit-asset-btn" data-id="${asset.id}">Edit</button>
       `;
-      this.container.appendChild(assetCard);
+      assetsList.appendChild(assetCard);
+    });
+    
+    // Replace only the assets list, preserve editor container
+    const existingList = this.container.querySelector('.assets-list');
+    if (existingList) {
+      existingList.replaceWith(assetsList);
+    } else {
+      this.container.insertBefore(assetsList, this.editorContainer);
+    }
+    
+    this.setupEventListeners();
+  }
+
+  private setupEventListeners() {
+    const editButtons = this.container.querySelectorAll('.edit-asset-btn');
+    editButtons.forEach(button => {
+      button.addEventListener('click', (event) => {
+        const assetId = (event.target as HTMLElement).dataset.id;
+        if (assetId) {
+          this.editorContainer.innerHTML = '';
+          new AssetEditor('asset-editor-container', assetId);
+        }
+      });
     });
   }
 }

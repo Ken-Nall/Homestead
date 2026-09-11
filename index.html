@@ -2,32 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Homestead - MVP</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        #app {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .asset-card {
-            border: 1px solid #ddd;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
-    <div id="app">
+    <div id="app-container">
+        <div id="dashboard-container"></div>
         <h1>Homestead Assets</h1>
-        <div id="assets-container">
-            <!-- Assets will be rendered here -->
-        </div>
+        <div id="assets-container"></div>
+        <div id="project-container"></div>
+        <div id="task-container"></div>
     </div>
-    <script type="module" src="dist/index.js"></script>
+    <!-- Add cache-busting parameter to prevent stale JS -->
+    <script type="module" src="dist/index.js?v=20260910"></script>
 </body>
 </html>

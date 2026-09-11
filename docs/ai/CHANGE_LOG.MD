@@ -1,7 +1,11 @@
 # Change Log
 
 ## [Unreleased]
+
 ### Added
+- Asset editing functionality
+- Data export/import capabilities
+- Quick action buttons for export/import
 - Basic HTML entry point (index.html)
 - AssetViewer UI component
 - Development server configuration
@@ -11,6 +15,13 @@
 - Updated PROJECT_STATE.md to reflect current implementation
 - Updated MVP_CHECKLIST.md with completed items
 - Updated AI_CONTEXT.md with current project status
+- Updated AssetViewer to include edit buttons
+- Enhanced Dashboard with export/import actions
+- Improved data normalization during import
+
+### Fixed
+- TypeScript errors in AssetViewer
+- Repository import issues in ImportService
 
 ## [1.0.0] - 2026-08-09
 ### Added

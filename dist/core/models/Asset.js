@@ -1,0 +1,38 @@
+export const createAsset = (id, propertyId, name, type, baseHealth = 100, damagePoints = 0, deferredMaintenancePoints = 0, inspectionInterval = 365, expectedServiceLife = 25) => {
+    return {
+        id,
+        propertyId,
+        name,
+        type,
+        health: baseHealth,
+        baseHealth,
+        damagePoints,
+        deferredMaintenancePoints,
+        lastInspectionDate: null,
+        inspectionInterval,
+        expectedServiceLife,
+        installationDate: null,
+        // Initialize optional properties
+        parentAssetId: undefined,
+        category: undefined,
+        manufacturer: undefined,
+        model: undefined,
+        serialNumber: undefined,
+        purchaseDate: undefined,
+        installDate: undefined,
+        expectedLife: undefined,
+        replacementCost: undefined,
+        condition: undefined,
+        criticality: undefined,
+        locationId: undefined,
+        photoIds: undefined,
+        documentIds: undefined,
+        projectIds: undefined,
+        maintenanceIds: undefined,
+        inventoryIds: undefined,
+        historyIds: undefined,
+        tagIds: undefined,
+        notes: undefined,
+        status: undefined
+    };
+};

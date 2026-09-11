@@ -11,8 +11,15 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
     return require.apply(this, arguments);
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
 var __commonJS = (cb, mod) => function __require2() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -2180,13 +2187,6 @@ var require_localforage = __commonJS({
 });
 
 // src/data/db.ts
-var import_localforage = __toESM(require_localforage(), 1);
-import_localforage.default.config({
-  name: "HomesteadDB",
-  version: 1,
-  storeName: "homestead_store",
-  description: "Homestead application database"
-});
 async function initDB() {
   try {
     await import_localforage.default.ready();
@@ -2196,143 +2196,1228 @@ async function initDB() {
     throw err;
   }
 }
-var db = import_localforage.default;
+var import_localforage, db, db_default;
+var init_db = __esm({
+  "src/data/db.ts"() {
+    "use strict";
+    import_localforage = __toESM(require_localforage(), 1);
+    import_localforage.default.config({
+      name: "HomesteadDB",
+      version: 1,
+      storeName: "homestead_store",
+      description: "Homestead application database"
+    });
+    db = import_localforage.default;
+    db_default = db;
+  }
+});
 
 // src/data/repositories/AssetRepository.ts
-var AssetRepository = class {
-  store = db;
-  async create(asset) {
-    try {
-      if (!asset.id || typeof asset.id !== "string") {
-        throw new Error("Invalid asset ID");
-      }
-      await this.store.setItem(`asset_${asset.id}`, asset);
-      return asset.id;
-    } catch (error) {
-      console.error("Failed to create asset:", error);
-      if (error instanceof Error) {
-        throw new Error("Asset creation failed: " + error.message);
-      } else {
-        throw new Error("Asset creation failed due to an unknown error");
-      }
-    }
-  }
-  async get(id) {
-    try {
-      return await this.store.getItem(`asset_${id}`);
-    } catch (error) {
-      console.error("Failed to retrieve asset:", error);
-      if (error instanceof Error) {
-        throw new Error("Asset retrieval failed: " + error.message);
-      } else {
-        throw new Error("Asset retrieval failed due to an unknown error");
-      }
-    }
-  }
-  async update(asset) {
-    try {
-      await this.store.setItem(`asset_${asset.id}`, asset);
-    } catch (error) {
-      console.error("Failed to update asset:", error);
-      if (error instanceof Error) {
-        throw new Error("Asset update failed: " + error.message);
-      } else {
-        throw new Error("Asset update failed due to an unknown error");
-      }
-    }
-  }
-  async delete(id) {
-    try {
-      await this.store.removeItem(`asset_${id}`);
-    } catch (error) {
-      console.error("Failed to delete asset:", error);
-      if (error instanceof Error) {
-        throw new Error("Asset deletion failed: " + error.message);
-      } else {
-        throw new Error("Asset deletion failed due to an unknown error");
-      }
-    }
-  }
-  async list() {
-    try {
-      const assets = [];
-      await this.store.iterate((value, key) => {
-        if (key.startsWith("asset_")) {
-          assets.push(value);
+var AssetRepository, AssetRepository_default;
+var init_AssetRepository = __esm({
+  "src/data/repositories/AssetRepository.ts"() {
+    "use strict";
+    init_db();
+    AssetRepository = class {
+      store = db;
+      async create(asset) {
+        try {
+          if (!asset.id || typeof asset.id !== "string") {
+            throw new Error("Invalid asset ID");
+          }
+          await this.store.setItem(`asset_${asset.id}`, asset);
+          return asset.id;
+        } catch (error) {
+          console.error("Failed to create asset:", error);
+          if (error instanceof Error) {
+            throw new Error("Asset creation failed: " + error.message);
+          } else {
+            throw new Error("Asset creation failed due to an unknown error");
+          }
         }
-      });
-      return assets;
-    } catch (error) {
-      console.error("Failed to list assets:", error);
-      if (error instanceof Error) {
-        throw new Error("Asset listing failed: " + error.message);
-      } else {
-        throw new Error("Asset listing failed due to an unknown error");
       }
-    }
+      async get(id) {
+        try {
+          return await this.store.getItem(`asset_${id}`);
+        } catch (error) {
+          console.error("Failed to retrieve asset:", error);
+          if (error instanceof Error) {
+            throw new Error("Asset retrieval failed: " + error.message);
+          } else {
+            throw new Error("Asset retrieval failed due to an unknown error");
+          }
+        }
+      }
+      async update(asset) {
+        try {
+          await this.store.setItem(`asset_${asset.id}`, asset);
+        } catch (error) {
+          console.error("Failed to update asset:", error);
+          if (error instanceof Error) {
+            throw new Error("Asset update failed: " + error.message);
+          } else {
+            throw new Error("Asset update failed due to an unknown error");
+          }
+        }
+      }
+      async delete(id) {
+        try {
+          await this.store.removeItem(`asset_${id}`);
+        } catch (error) {
+          console.error("Failed to delete asset:", error);
+          if (error instanceof Error) {
+            throw new Error("Asset deletion failed: " + error.message);
+          } else {
+            throw new Error("Asset deletion failed due to an unknown error");
+          }
+        }
+      }
+      async list() {
+        try {
+          const assets = [];
+          await this.store.iterate((value, key) => {
+            if (key.startsWith("asset_")) {
+              assets.push(value);
+            }
+          });
+          return assets;
+        } catch (error) {
+          console.error("Failed to list assets:", error);
+          if (error instanceof Error) {
+            throw new Error("Asset listing failed: " + error.message);
+          } else {
+            throw new Error("Asset listing failed due to an unknown error");
+          }
+        }
+      }
+    };
+    AssetRepository_default = new AssetRepository();
   }
-};
-var AssetRepository_default = new AssetRepository();
+});
 
-// src/core/store.ts
-var Store = class {
-  state;
-  subscribers = [];
-  constructor(initialState = {}) {
-    this.state = initialState;
+// src/data/repositories/ProjectRepository.ts
+var ProjectRepository, ProjectRepository_default;
+var init_ProjectRepository = __esm({
+  "src/data/repositories/ProjectRepository.ts"() {
+    "use strict";
+    init_db();
+    ProjectRepository = class {
+      store = db;
+      async create(project) {
+        try {
+          if (!project.id || typeof project.id !== "string") {
+            throw new Error("Invalid project ID");
+          }
+          await this.store.setItem(`project_${project.id}`, project);
+          return project.id;
+        } catch (error) {
+          console.error("Failed to create project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project creation failed: " + error.message);
+          } else {
+            throw new Error("Project creation failed due to an unknown error");
+          }
+        }
+      }
+      async get(id) {
+        try {
+          return await this.store.getItem(`project_${id}`);
+        } catch (error) {
+          console.error("Failed to retrieve project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project retrieval failed: " + error.message);
+          } else {
+            throw new Error("Project retrieval failed due to an unknown error");
+          }
+        }
+      }
+      async update(project) {
+        try {
+          await this.store.setItem(`project_${project.id}`, project);
+        } catch (error) {
+          console.error("Failed to update project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project update failed: " + error.message);
+          } else {
+            throw new Error("Project update failed due to an unknown error");
+          }
+        }
+      }
+      async delete(id) {
+        try {
+          await this.store.removeItem(`project_${id}`);
+        } catch (error) {
+          console.error("Failed to delete project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project deletion failed: " + error.message);
+          } else {
+            throw new Error("Project deletion failed due to an unknown error");
+          }
+        }
+      }
+      async archive(id) {
+        try {
+          const project = await this.get(id);
+          if (project) {
+            project.archived = true;
+            await this.update(project);
+          }
+        } catch (error) {
+          console.error("Failed to archive project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project archiving failed: " + error.message);
+          } else {
+            throw new Error("Project archiving failed due to an unknown error");
+          }
+        }
+      }
+      async restore(id) {
+        try {
+          const project = await this.get(id);
+          if (project) {
+            project.archived = false;
+            await this.update(project);
+          }
+        } catch (error) {
+          console.error("Failed to restore project:", error);
+          if (error instanceof Error) {
+            throw new Error("Project restoration failed: " + error.message);
+          } else {
+            throw new Error("Project restoration failed due to an unknown error");
+          }
+        }
+      }
+      async list(includeArchived = false) {
+        try {
+          const projects = [];
+          await this.store.iterate((value, key) => {
+            if (key.startsWith("project_")) {
+              const project = value;
+              if (includeArchived || !project.archived) {
+                projects.push(project);
+              }
+            }
+          });
+          return projects;
+        } catch (error) {
+          console.error("Failed to list projects:", error);
+          if (error instanceof Error) {
+            throw new Error("Project listing failed: " + error.message);
+          } else {
+            throw new Error("Project listing failed due to an unknown error");
+          }
+        }
+      }
+    };
+    ProjectRepository_default = new ProjectRepository();
   }
-  getState() {
-    return this.state;
-  }
-  updateState(newState) {
-    this.state = { ...this.state, ...newState };
-    this.notifySubscribers();
-  }
-  subscribe(listener) {
-    this.subscribers.push(listener);
-    return () => {
-      this.subscribers = this.subscribers.filter((sub) => sub !== listener);
+});
+
+// src/data/repositories/TaskRepository.ts
+var TaskRepository_default;
+var init_TaskRepository = __esm({
+  "src/data/repositories/TaskRepository.ts"() {
+    "use strict";
+    init_db();
+    TaskRepository_default = {
+      async create(taskData) {
+        const createdAt = /* @__PURE__ */ new Date();
+        const updatedAt = createdAt;
+        const status = taskData.status || "todo";
+        const task = {
+          ...taskData,
+          createdAt,
+          updatedAt,
+          status
+        };
+        try {
+          await db_default.setItem(task.id, task);
+          return task;
+        } catch (error) {
+          console.error("Failed to create task:", error);
+          throw new Error("Task creation failed");
+        }
+      },
+      async update(updatedTask) {
+        const existingTask = await this.get(updatedTask.id);
+        if (!existingTask) {
+          throw new Error("Task not found");
+        }
+        const taskToUpdate = {
+          ...updatedTask,
+          updatedAt: /* @__PURE__ */ new Date()
+        };
+        try {
+          await db_default.setItem(taskToUpdate.id, taskToUpdate);
+          return taskToUpdate;
+        } catch (error) {
+          console.error("Failed to update task:", error);
+          throw new Error("Task update failed");
+        }
+      },
+      async get(id) {
+        try {
+          return await db_default.getItem(id);
+        } catch (error) {
+          console.error("Failed to get task:", error);
+          return null;
+        }
+      },
+      async list(projectId, includeArchived = false) {
+        const tasks = [];
+        try {
+          const keys = await db_default.keys();
+          for (const key of keys) {
+            if (key.startsWith("task-")) {
+              const task = await db_default.getItem(key);
+              if (task && task.projectId === projectId && (includeArchived || !task.archived)) {
+                tasks.push(task);
+              }
+            }
+          }
+        } catch (error) {
+          console.error("Failed to list tasks:", error);
+        }
+        return tasks;
+      },
+      async archive(id) {
+        const task = await this.get(id);
+        if (task) {
+          await this.update({ ...task, archived: true });
+        }
+      },
+      async restore(id) {
+        const task = await this.get(id);
+        if (task) {
+          await this.update({ ...task, archived: false });
+        }
+      },
+      async delete(id) {
+        try {
+          await db_default.removeItem(id);
+        } catch (error) {
+          console.error("Failed to delete task:", error);
+          throw new Error("Task deletion failed");
+        }
+      }
     };
   }
-  notifySubscribers() {
-    this.subscribers.forEach((listener) => listener(this.state));
+});
+
+// src/core/store.ts
+var Store, store, store_default;
+var init_store = __esm({
+  "src/core/store.ts"() {
+    "use strict";
+    init_ProjectRepository();
+    init_TaskRepository();
+    Store = class {
+      state;
+      subscribers = [];
+      constructor(initialState = {}) {
+        this.state = initialState;
+      }
+      getState() {
+        return this.state;
+      }
+      updateState(newState) {
+        this.state = { ...this.state, ...newState };
+        this.notifySubscribers();
+      }
+      subscribe(listener) {
+        this.subscribers.push(listener);
+        return () => {
+          this.subscribers = this.subscribers.filter((sub) => sub !== listener);
+        };
+      }
+      notifySubscribers() {
+        this.subscribers.forEach((listener) => listener(this.state));
+      }
+      // Project-specific state management
+      async loadProjects(includeArchived = false) {
+        try {
+          const projects = await ProjectRepository_default.list(includeArchived);
+          this.updateState({ projects });
+        } catch (error) {
+          console.error("Failed to load projects:", error);
+        }
+      }
+      async loadTasks(projectId, includeArchived = false) {
+        try {
+          const tasks = await TaskRepository_default.list(projectId, includeArchived);
+          this.updateState({ tasks });
+        } catch (error) {
+          console.error("Failed to load tasks:", error);
+        }
+      }
+      async addProject(project) {
+        try {
+          await ProjectRepository_default.create(project);
+          await this.loadProjects();
+        } catch (error) {
+          console.error("Failed to add project:", error);
+        }
+      }
+      async addTask(task) {
+        try {
+          await TaskRepository_default.create(task);
+          await this.loadTasks(task.projectId);
+        } catch (error) {
+          console.error("Failed to add task:", error);
+        }
+      }
+      async updateProject(project) {
+        try {
+          await ProjectRepository_default.update(project);
+          await this.loadProjects();
+        } catch (error) {
+          console.error("Failed to update project:", error);
+        }
+      }
+      async updateTask(task) {
+        try {
+          await TaskRepository_default.update(task);
+          await this.loadTasks(task.projectId);
+        } catch (error) {
+          console.error("Failed to update task:", error);
+        }
+      }
+      async archiveProject(id) {
+        try {
+          await ProjectRepository_default.archive(id);
+          await this.loadProjects();
+        } catch (error) {
+          console.error("Failed to archive project:", error);
+        }
+      }
+      async restoreProject(id) {
+        try {
+          await ProjectRepository_default.restore(id);
+          await this.loadProjects();
+        } catch (error) {
+          console.error("Failed to restore project:", error);
+        }
+      }
+      async archiveTask(id) {
+        try {
+          await TaskRepository_default.archive(id);
+          const task = await TaskRepository_default.get(id);
+          if (task) {
+            await this.loadTasks(task.projectId);
+          }
+        } catch (error) {
+          console.error("Failed to archive task:", error);
+        }
+      }
+      async restoreTask(id) {
+        try {
+          await TaskRepository_default.restore(id);
+          const task = await TaskRepository_default.get(id);
+          if (task) {
+            await this.loadTasks(task.projectId);
+          }
+        } catch (error) {
+          console.error("Failed to restore task:", error);
+        }
+      }
+      async deleteTask(id) {
+        try {
+          const task = await TaskRepository_default.get(id);
+          if (task) {
+            await TaskRepository_default.delete(id);
+            await this.loadTasks(task.projectId);
+          }
+        } catch (error) {
+          console.error("Failed to delete task:", error);
+        }
+      }
+    };
+    store = new Store({
+      assets: [],
+      projects: [],
+      tasks: []
+    });
+    store.loadProjects();
+    store_default = store;
+  }
+});
+
+// src/utils/ExportService.ts
+var ExportService_exports = {};
+__export(ExportService_exports, {
+  ExportService: () => ExportService
+});
+var ExportService;
+var init_ExportService = __esm({
+  "src/utils/ExportService.ts"() {
+    "use strict";
+    init_store();
+    ExportService = class {
+      static exportData() {
+        const state = store_default.getState();
+        const data = {
+          assets: state.assets,
+          projects: state.projects,
+          tasks: state.tasks,
+          exportedAt: (/* @__PURE__ */ new Date()).toISOString()
+        };
+        const json = JSON.stringify(data, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `homestead-export-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    };
+  }
+});
+
+// src/utils/ImportService.ts
+var ImportService_exports = {};
+__export(ImportService_exports, {
+  ImportService: () => ImportService
+});
+var ImportService;
+var init_ImportService = __esm({
+  "src/utils/ImportService.ts"() {
+    "use strict";
+    init_AssetRepository();
+    init_ProjectRepository();
+    init_TaskRepository();
+    ImportService = class {
+      static async importData(file) {
+        return new Promise(async (resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = async (event) => {
+            try {
+              const content = event.target?.result;
+              const data = JSON.parse(content);
+              const assets = this.normalizeAssets(data.assets || []);
+              const projects = this.normalizeProjects(data.projects || []);
+              const tasks = this.normalizeTasks(data.tasks || []);
+              const assetRepo = new AssetRepository();
+              for (const asset of assets) {
+                await assetRepo.create(asset);
+              }
+              const projectRepo = new ProjectRepository();
+              for (const project of projects) {
+                await projectRepo.create(project);
+              }
+              for (const task of tasks) {
+                const taskData = {
+                  ...task,
+                  createdAt: void 0,
+                  updatedAt: void 0
+                };
+                await TaskRepository_default.create(taskData);
+              }
+              resolve();
+            } catch (error) {
+              reject(new Error("Failed to parse import file"));
+            }
+          };
+          reader.onerror = () => {
+            reject(new Error("Failed to read file"));
+          };
+          reader.readAsText(file);
+        });
+      }
+      static normalizeAssets(assets) {
+        return assets.map((a) => ({
+          id: a.id || `asset-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          name: a.name || "Unnamed Asset",
+          type: a.type || "Unknown",
+          health: typeof a.health === "number" ? a.health : 100,
+          damagePoints: typeof a.damagePoints === "number" ? a.damagePoints : 0,
+          deferredMaintenancePoints: typeof a.deferredMaintenancePoints === "number" ? a.deferredMaintenancePoints : 0,
+          propertyId: a.propertyId || "",
+          baseHealth: a.baseHealth || 100,
+          expectedServiceLife: a.expectedServiceLife || 20,
+          installationDate: a.installationDate || (/* @__PURE__ */ new Date()).toISOString(),
+          lastInspectionDate: a.lastInspectionDate || (/* @__PURE__ */ new Date()).toISOString(),
+          inspectionInterval: a.inspectionInterval || 12,
+          createdAt: a.createdAt || (/* @__PURE__ */ new Date()).toISOString(),
+          updatedAt: a.updatedAt || (/* @__PURE__ */ new Date()).toISOString()
+        }));
+      }
+      static normalizeProjects(projects) {
+        return projects.map((p) => ({
+          id: p.id || `project-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          name: p.name || "Unnamed Project",
+          description: p.description || "",
+          status: ["planned", "active", "completed"].includes(p.status) ? p.status : "planned",
+          priority: typeof p.priority === "number" ? p.priority : 2,
+          assetIds: p.assetIds || [],
+          taskIds: p.taskIds || [],
+          archived: p.archived || false,
+          createdAt: p.createdAt || (/* @__PURE__ */ new Date()).toISOString(),
+          updatedAt: p.updatedAt || (/* @__PURE__ */ new Date()).toISOString()
+        }));
+      }
+      static normalizeTasks(tasks) {
+        return tasks.map((t) => ({
+          id: t.id || `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+          title: t.title || "Unnamed Task",
+          description: t.description || "",
+          projectId: t.projectId || "",
+          status: ["todo", "in-progress", "completed"].includes(t.status) ? t.status : "todo",
+          priority: typeof t.priority === "number" ? t.priority : 2
+        }));
+      }
+    };
+  }
+});
+
+// src/index.ts
+init_db();
+init_AssetRepository();
+init_ProjectRepository();
+init_TaskRepository();
+
+// src/core/models/Asset.ts
+var createAsset = (id, propertyId, name, type, baseHealth = 100, damagePoints = 0, deferredMaintenancePoints = 0, inspectionInterval = 365, expectedServiceLife = 25) => {
+  return {
+    id,
+    propertyId,
+    name,
+    type,
+    health: baseHealth,
+    baseHealth,
+    damagePoints,
+    deferredMaintenancePoints,
+    lastInspectionDate: null,
+    inspectionInterval,
+    expectedServiceLife,
+    installationDate: null,
+    // Initialize optional properties
+    parentAssetId: void 0,
+    category: void 0,
+    manufacturer: void 0,
+    model: void 0,
+    serialNumber: void 0,
+    purchaseDate: void 0,
+    installDate: void 0,
+    expectedLife: void 0,
+    replacementCost: void 0,
+    condition: void 0,
+    criticality: void 0,
+    locationId: void 0,
+    photoIds: void 0,
+    documentIds: void 0,
+    projectIds: void 0,
+    maintenanceIds: void 0,
+    inventoryIds: void 0,
+    historyIds: void 0,
+    tagIds: void 0,
+    notes: void 0,
+    status: void 0
+  };
+};
+
+// src/index.ts
+init_store();
+
+// src/ui/AssetViewer.ts
+init_store();
+
+// src/ui/AssetEditor.ts
+init_store();
+init_AssetRepository();
+var AssetEditor = class {
+  container;
+  asset;
+  constructor(containerId, assetId) {
+    this.container = document.getElementById(containerId);
+    if (!this.container) {
+      throw new Error(`Container element with id '${containerId}' not found`);
+    }
+    const asset = store_default.getState().assets.find((a) => a.id === assetId);
+    if (!asset) {
+      throw new Error(`Asset with id '${assetId}' not found`);
+    }
+    this.asset = asset;
+    this.render();
+  }
+  render() {
+    this.container.innerHTML = `
+      <div class="asset-editor">
+        <h2>Edit Asset: ${this.asset.name}</h2>
+        <form id="asset-edit-form">
+          <div class="form-group">
+            <label for="asset-name">Name</label>
+            <input type="text" id="asset-name" value="${this.asset.name}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-type">Type</label>
+            <input type="text" id="asset-type" value="${this.asset.type}" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-baseHealth">Base Health</label>
+            <input type="number" id="asset-baseHealth" value="${this.asset.baseHealth}" min="0" max="100" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-damagePoints">Damage Points</label>
+            <input type="number" id="asset-damagePoints" value="${this.asset.damagePoints}" min="0" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-deferredMaintenance">Deferred Maintenance</label>
+            <input type="number" id="asset-deferredMaintenance" value="${this.asset.deferredMaintenancePoints}" min="0" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-inspectionInterval">Inspection Interval (days)</label>
+            <input type="number" id="asset-inspectionInterval" value="${this.asset.inspectionInterval}" min="1" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="asset-expectedLife">Expected Service Life (years)</label>
+            <input type="number" id="asset-expectedLife" value="${this.asset.expectedServiceLife}" min="1" required>
+          </div>
+          
+          <button type="submit">Save Changes</button>
+          <button type="button" id="cancel-edit">Cancel</button>
+        </form>
+      </div>
+    `;
+    this.setupEventListeners();
+  }
+  setupEventListeners() {
+    const form = document.getElementById("asset-edit-form");
+    form.addEventListener("submit", this.handleSubmit.bind(this));
+    const cancelBtn = document.getElementById("cancel-edit");
+    cancelBtn.addEventListener("click", () => {
+      this.container.innerHTML = "";
+    });
+  }
+  async handleSubmit(event) {
+    event.preventDefault();
+    const updatedAsset = {
+      ...this.asset,
+      name: document.getElementById("asset-name").value,
+      type: document.getElementById("asset-type").value,
+      baseHealth: parseInt(document.getElementById("asset-baseHealth").value),
+      damagePoints: parseInt(document.getElementById("asset-damagePoints").value),
+      deferredMaintenancePoints: parseInt(document.getElementById("asset-deferredMaintenance").value),
+      inspectionInterval: parseInt(document.getElementById("asset-inspectionInterval").value),
+      expectedServiceLife: parseInt(document.getElementById("asset-expectedLife").value)
+      // updatedAt: new Date() // Removed since not in Asset model
+    };
+    try {
+      await AssetRepository_default.update(updatedAsset);
+      store_default.updateState({
+        assets: store_default.getState().assets.map(
+          (a) => a.id === updatedAsset.id ? updatedAsset : a
+        )
+      });
+      this.container.innerHTML = "<p>Asset updated successfully!</p>";
+      setTimeout(() => {
+        this.container.innerHTML = "";
+      }, 2e3);
+    } catch (error) {
+      console.error("Failed to update asset:", error);
+      this.container.innerHTML += '<p class="error">Failed to update asset. Please try again.</p>';
+    }
   }
 };
-var store = new Store({
-  assets: [],
-  projects: [],
-  tasks: []
-});
-var store_default = store;
 
 // src/ui/AssetViewer.ts
 var AssetViewer = class {
   container;
+  editorContainer;
+  constructor(containerId) {
+    this.container = document.getElementById(containerId);
+    if (!this.container) {
+      throw new Error(`Container element with id '${containerId}' not found`);
+    }
+    this.editorContainer = document.createElement("div");
+    this.editorContainer.id = "asset-editor-container";
+    this.container.appendChild(this.editorContainer);
+    this.render();
+    store_default.subscribe(this.render.bind(this));
+  }
+  render() {
+    const assets = store_default.getState().assets || [];
+    const assetsList = document.createElement("div");
+    assetsList.className = "assets-list";
+    assets.forEach((asset) => {
+      const assetCard = document.createElement("div");
+      assetCard.className = "asset-card";
+      assetCard.dataset.id = asset.id;
+      assetCard.innerHTML = `
+        <h3>${asset.name}</h3>
+        <p>Type: ${asset.type}</p>
+        <p>Health: ${asset.health}%</p>
+        <p>Damage Points: ${asset.damagePoints}</p>
+        <p>Deferred Maintenance: ${asset.deferredMaintenancePoints}</p>
+        <button class="edit-asset-btn" data-id="${asset.id}">Edit</button>
+      `;
+      assetsList.appendChild(assetCard);
+    });
+    const existingList = this.container.querySelector(".assets-list");
+    if (existingList) {
+      existingList.replaceWith(assetsList);
+    } else {
+      this.container.insertBefore(assetsList, this.editorContainer);
+    }
+    this.setupEventListeners();
+  }
+  setupEventListeners() {
+    const editButtons = this.container.querySelectorAll(".edit-asset-btn");
+    editButtons.forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const assetId = event.target.dataset.id;
+        if (assetId) {
+          this.editorContainer.innerHTML = "";
+          new AssetEditor("asset-editor-container", assetId);
+        }
+      });
+    });
+  }
+};
+
+// src/ui/ProjectViewer.ts
+init_store();
+
+// src/ui/TaskViewer.ts
+init_store();
+var TaskViewer = class {
+  container;
+  projectId;
+  constructor(container, projectId) {
+    this.container = container;
+    this.projectId = projectId;
+    this.render();
+    store_default.subscribe(() => this.render());
+  }
+  render() {
+    this.container.innerHTML = "";
+    const header = document.createElement("h2");
+    header.textContent = "Tasks";
+    this.container.appendChild(header);
+    const taskForm = this.createTaskForm();
+    this.container.appendChild(taskForm);
+    const taskList = document.createElement("div");
+    taskList.className = "task-list";
+    const state = store_default.getState();
+    console.log("Current state:", state);
+    const tasks = state.tasks || [];
+    const projectTasks = tasks.filter(
+      (task) => task.projectId === this.projectId && !task.archived
+    );
+    console.log(`Tasks for project ${this.projectId}:`, projectTasks);
+    projectTasks.forEach((task) => {
+      taskList.appendChild(this.createTaskCard(task));
+    });
+    this.container.appendChild(taskList);
+  }
+  createTaskForm() {
+    const form = document.createElement("form");
+    form.className = "task-form";
+    const titleInput = document.createElement("input");
+    titleInput.type = "text";
+    titleInput.placeholder = "Task title";
+    titleInput.required = true;
+    form.appendChild(titleInput);
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.placeholder = "Task description";
+    form.appendChild(descriptionInput);
+    const submitButton = document.createElement("button");
+    submitButton.type = "submit";
+    submitButton.textContent = "Add Task";
+    form.appendChild(submitButton);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      await store_default.addTask({
+        title: titleInput.value,
+        description: descriptionInput.value,
+        projectId: this.projectId,
+        status: "todo"
+      });
+      titleInput.value = "";
+      descriptionInput.value = "";
+    };
+    return form;
+  }
+  createTaskCard(task) {
+    const card = document.createElement("div");
+    card.className = "task-card";
+    card.dataset.id = task.id;
+    const title = document.createElement("h3");
+    title.textContent = task.title;
+    card.appendChild(title);
+    const description = document.createElement("p");
+    description.textContent = task.description || "";
+    card.appendChild(description);
+    const statusSelect = document.createElement("select");
+    statusSelect.innerHTML = `
+      <option value="todo" ${task.status === "todo" ? "selected" : ""}>To Do</option>
+      <option value="in-progress" ${task.status === "in-progress" ? "selected" : ""}>In Progress</option>
+      <option value="completed" ${task.status === "completed" ? "selected" : ""}>Completed</option>
+    `;
+    statusSelect.onchange = async () => {
+      await store_default.updateTask({
+        ...task,
+        status: statusSelect.value
+      });
+    };
+    card.appendChild(statusSelect);
+    const archiveButton = document.createElement("button");
+    archiveButton.textContent = "Archive";
+    archiveButton.onclick = async () => {
+      await store_default.archiveTask(task.id);
+    };
+    card.appendChild(archiveButton);
+    return card;
+  }
+};
+var TaskViewer_default = TaskViewer;
+
+// src/ui/ProjectViewer.ts
+var ProjectViewer = class {
+  container;
   constructor(containerId) {
     const container = document.getElementById(containerId);
     if (!container) {
-      throw new Error(`Container element with id '${containerId}' not found`);
+      throw new Error(`Container element with id ${containerId} not found`);
     }
     this.container = container;
+    this.render();
+    store_default.subscribe(() => this.render());
+  }
+  render() {
+    const state = store_default.getState();
+    const projects = state.projects || [];
+    this.container.innerHTML = `
+      <div class="project-viewer">
+        <h2>Projects</h2>
+        <div class="project-list">
+          ${projects.map((project) => this.renderProject(project)).join("")}
+        </div>
+      </div>
+    `;
+    projects.forEach((project) => {
+      const archiveBtn = document.getElementById(`archive-btn-${project.id}`);
+      if (archiveBtn) {
+        archiveBtn.addEventListener("click", () => store_default.archiveProject(project.id));
+      }
+      const restoreBtn = document.getElementById(`restore-btn-${project.id}`);
+      if (restoreBtn) {
+        restoreBtn.addEventListener("click", () => store_default.restoreProject(project.id));
+      }
+      const taskContainer = document.getElementById(`task-container-${project.id}`);
+      if (taskContainer) {
+        new TaskViewer_default(taskContainer, project.id);
+      }
+    });
+  }
+  renderProject(project) {
+    return `
+      <div class="project-card ${project.archived ? "archived" : ""}">
+        <h3>${project.name}</h3>
+        <p>Status: ${project.status}</p>
+        <p>Priority: ${project.priority}</p>
+        ${project.description ? `<p>${project.description}</p>` : ""}
+        
+        <!-- Tasks section -->
+        <div class="tasks-section">
+          <h4>Tasks</h4>
+          <div id="task-container-${project.id}"></div>
+        </div>
+        
+        ${project.archived ? `<button id="restore-btn-${project.id}">Restore</button>` : `<button id="archive-btn-${project.id}">Archive</button>`}
+      </div>
+    `;
+  }
+};
+
+// src/ui/Dashboard.ts
+init_store();
+
+// src/core/engines/HealthEngine.ts
+var HealthEngine = class {
+  /**
+   * Calculate current health for an asset
+   * @param asset The asset to calculate health for
+   * @returns Calculated health percentage (0-100)
+   */
+  static calculateAssetHealth(asset) {
+    let health = asset.baseHealth;
+    health -= asset.damagePoints;
+    health -= asset.deferredMaintenancePoints;
+    if (asset.lastInspectionDate) {
+      const daysSinceInspection = Math.floor(
+        (Date.now() - asset.lastInspectionDate.getTime()) / (1e3 * 60 * 60 * 24)
+      );
+      if (daysSinceInspection > asset.inspectionInterval) {
+        const overdueDays = daysSinceInspection - asset.inspectionInterval;
+        health -= Math.min(overdueDays * 0.1, 10);
+      }
+    } else {
+      health -= 5;
+    }
+    if (asset.installationDate && asset.expectedServiceLife > 0) {
+      const ageInYears = Math.floor(
+        (Date.now() - asset.installationDate.getTime()) / (1e3 * 60 * 60 * 24 * 365)
+      );
+      if (ageInYears > asset.expectedServiceLife / 2) {
+        const decayRate = 1;
+        const decayYears = Math.max(0, ageInYears - asset.expectedServiceLife / 2);
+        health -= decayYears * decayRate;
+      }
+    }
+    return Math.max(0, Math.min(100, Math.round(health)));
+  }
+  /**
+   * Calculate overall property health
+   * @param assets Array of assets in the property
+   * @returns Weighted average health of all assets
+   */
+  static calculatePropertyHealth(assets) {
+    if (assets.length === 0)
+      return 0;
+    const typeWeights = {
+      "Foundation": 1,
+      "Roof": 0.9,
+      "Electrical": 0.9,
+      "HVAC": 0.9,
+      "Plumbing": 0.8,
+      "Structural": 0.8,
+      "Exterior": 0.7,
+      "Interior": 0.5,
+      "Appliance": 0.4,
+      "Landscaping": 0.3,
+      "Decorative": 0.1
+    };
+    let totalWeight = 0;
+    let weightedSum = 0;
+    for (const asset of assets) {
+      const weight = typeWeights[asset.type] || 0.5;
+      const assetHealth = this.calculateAssetHealth(asset);
+      totalWeight += weight;
+      weightedSum += assetHealth * weight;
+    }
+    return Math.round(weightedSum / totalWeight);
+  }
+};
+
+// src/ui/Dashboard.ts
+var Dashboard = class {
+  container;
+  constructor(containerId) {
+    this.container = document.getElementById(containerId);
+    if (!this.container) {
+      throw new Error(`Container element with id '${containerId}' not found`);
+    }
+    this.render();
     store_default.subscribe(this.render.bind(this));
   }
   render() {
     const state = store_default.getState();
-    this.container.innerHTML = "";
-    if (state.assets.length === 0) {
-      this.container.innerHTML = "<p>No assets found</p>";
-      return;
+    const assets = state.assets || [];
+    const projects = state.projects || [];
+    const tasks = state.tasks || [];
+    this.container.innerHTML = `
+      <div class="dashboard">
+        <div class="dashboard-grid">
+          <div class="dashboard-card asset-summary">
+            <h2>Assets</h2>
+            <div class="summary-content">
+              <div class="summary-value">${assets.length}</div>
+              <div class="summary-label">Total Assets</div>
+            </div>
+            <div class="health-distribution">
+              ${this.renderHealthDistribution(assets)}
+            </div>
+          </div>
+          
+          <div class="dashboard-card project-summary">
+            <h2>Projects</h2>
+            <div class="summary-content">
+              <div class="summary-value">${projects.length}</div>
+              <div class="summary-label">Active Projects</div>
+            </div>
+            <div class="status-distribution">
+              ${this.renderProjectStatusDistribution(projects)}
+            </div>
+          </div>
+          
+          <div class="dashboard-card task-summary">
+            <h2>Tasks</h2>
+            <div class="summary-content">
+              <div class="summary-value">${tasks.length}</div>
+              <div class="summary-label">Open Tasks</div>
+            </div>
+            <div class="priority-distribution">
+              ${this.renderTaskPriorityDistribution(tasks)}
+            </div>
+          </div>
+          
+          <div class="dashboard-card health-overview">
+            <h2>Property Health</h2>
+            <div class="health-score">${HealthEngine.calculatePropertyHealth(assets)}%</div>
+            <div class="health-trend">
+              <div class="trend-label">Health Trend</div>
+              <div class="trend-graph">\u{1F4C8}</div>
+            </div>
+          </div>
+          
+          <div class="dashboard-card upcoming-deadlines">
+            <h2>Upcoming Deadlines</h2>
+            ${this.renderUpcomingDeadlines(tasks)}
+          </div>
+          
+          <div class="dashboard-card quick-actions">
+            <h2>Quick Actions</h2>
+          <div class="action-buttons">
+            <button class="action-button" id="create-project-btn">New Project</button>
+            <button class="action-button" id="add-task-btn">Add Task</button>
+            <button class="action-button" id="record-maintenance-btn">Record Maintenance</button>
+            <button class="action-button" id="export-data-btn">Export Data</button>
+            <button class="action-button" id="import-data-btn">Import Data</button>
+          </div>
+          </div>
+        </div>
+      </div>
+    `;
+    this.setupEventListeners();
+  }
+  renderHealthDistribution(assets) {
+    const healthCounts = {
+      critical: 0,
+      warning: 0,
+      healthy: 0
+    };
+    assets.forEach((asset) => {
+      if (asset.health < 40)
+        healthCounts.critical++;
+      else if (asset.health < 70)
+        healthCounts.warning++;
+      else
+        healthCounts.healthy++;
+    });
+    return `
+      <div class="health-bar">
+        <div class="health-segment critical" style="flex: ${healthCounts.critical}"></div>
+        <div class="health-segment warning" style="flex: ${healthCounts.warning}"></div>
+        <div class="health-segment healthy" style="flex: ${healthCounts.healthy}"></div>
+      </div>
+      <div class="health-labels">
+        <span>Critical: ${healthCounts.critical}</span>
+        <span>Warning: ${healthCounts.warning}</span>
+        <span>Healthy: ${healthCounts.healthy}</span>
+      </div>
+    `;
+  }
+  renderProjectStatusDistribution(projects) {
+    const statusCounts = {
+      planned: 0,
+      active: 0,
+      completed: 0
+    };
+    projects.forEach((project) => {
+      statusCounts[project.status] = (statusCounts[project.status] || 0) + 1;
+    });
+    return `
+      <div class="status-bar">
+        <div class="status-segment planned" style="flex: ${statusCounts.planned}"></div>
+        <div class="status-segment active" style="flex: ${statusCounts.active}"></div>
+        <div class="status-segment completed" style="flex: ${statusCounts.completed}"></div>
+      </div>
+      <div class="status-labels">
+        <span>Planned: ${statusCounts.planned}</span>
+        <span>Active: ${statusCounts.active}</span>
+        <span>Completed: ${statusCounts.completed}</span>
+      </div>
+    `;
+  }
+  renderTaskPriorityDistribution(tasks) {
+    const priorityCounts = {
+      high: 0,
+      medium: 0,
+      low: 0
+    };
+    tasks.forEach((task) => {
+      if (task.priority === 1)
+        priorityCounts.high++;
+      else if (task.priority === 2)
+        priorityCounts.medium++;
+      else
+        priorityCounts.low++;
+    });
+    return `
+      <div class="priority-bar">
+        <div class="priority-segment high" style="flex: ${priorityCounts.high}"></div>
+        <div class="priority-segment medium" style="flex: ${priorityCounts.medium}"></div>
+        <div class="priority-segment low" style="flex: ${priorityCounts.low}"></div>
+      </div>
+      <div class="priority-labels">
+        <span>High: ${priorityCounts.high}</span>
+        <span>Medium: ${priorityCounts.medium}</span>
+        <span>Low: ${priorityCounts.low}</span>
+      </div>
+    `;
+  }
+  renderUpcomingDeadlines(tasks) {
+    const upcomingTasks = tasks.filter((task) => task.status !== "completed").sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()).slice(0, 5);
+    if (upcomingTasks.length === 0) {
+      return "<p>No upcoming deadlines</p>";
     }
-    state.assets.forEach((asset) => {
-      const assetCard = document.createElement("div");
-      assetCard.className = "asset-card";
-      assetCard.innerHTML = `
-        <h3>${asset.name}</h3>
-        <p><strong>Type:</strong> ${asset.type}</p>
-        <p><strong>Health:</strong> ${asset.health}%</p>
-        <p><strong>Property ID:</strong> ${asset.propertyId}</p>
-      `;
-      this.container.appendChild(assetCard);
+    return `
+      <ul class="deadlines-list">
+        ${upcomingTasks.map((task) => `
+          <li class="deadline-item">
+            <div class="deadline-title">${task.title}</div>
+            <div class="deadline-date">${new Date(task.createdAt).toLocaleDateString()}</div>
+          </li>
+        `).join("")}
+      </ul>
+    `;
+  }
+  setupEventListeners() {
+    document.getElementById("create-project-btn")?.addEventListener("click", () => {
+      console.log("Create project button clicked");
+    });
+    document.getElementById("add-task-btn")?.addEventListener("click", () => {
+      console.log("Add task button clicked");
+    });
+    document.getElementById("record-maintenance-btn")?.addEventListener("click", () => {
+      console.log("Record maintenance button clicked");
+    });
+    document.getElementById("export-data-btn")?.addEventListener("click", () => {
+      console.log("Export data button clicked");
+      Promise.resolve().then(() => (init_ExportService(), ExportService_exports)).then((module) => {
+        module.ExportService.exportData();
+      });
+    });
+    document.getElementById("import-data-btn")?.addEventListener("click", () => {
+      console.log("Import data button clicked");
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = ".json";
+      fileInput.onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          try {
+            await Promise.resolve().then(() => (init_ImportService(), ImportService_exports)).then((module) => {
+              module.ImportService.importData(file);
+            });
+            alert("Data imported successfully!");
+            this.render();
+          } catch (error) {
+            console.error("Import failed:", error);
+            alert("Import failed. See console for details.");
+          }
+        }
+      };
+      fileInput.click();
     });
   }
 };
@@ -2340,27 +3425,102 @@ var AssetViewer = class {
 // src/index.ts
 async function main() {
   try {
+    console.log("Homestead v1.0 - Version 2026-09-10-01");
     await initDB();
     console.log("Database initialized");
-    const sampleAsset = {
-      id: "asset-1",
-      propertyId: "property-1",
-      name: "Main House",
-      type: "Building",
-      health: 85
-    };
+    const keys = await db.keys();
+    console.log("IndexedDB keys:", keys);
+    const sampleAsset = createAsset(
+      "asset-1",
+      "property-1",
+      "Main House",
+      "Building",
+      100,
+      // baseHealth
+      15,
+      // damagePoints (100 - 85 = 15)
+      0,
+      // deferredMaintenancePoints
+      365,
+      // inspectionInterval
+      50
+      // expectedServiceLife (arbitrary value for example)
+    );
     await AssetRepository_default.create(sampleAsset);
     console.log("Asset created:", sampleAsset);
+    const sampleTask1 = {
+      id: "task-1",
+      projectId: "project-1",
+      title: "Implement Project Management",
+      description: "Create project management module",
+      status: "in-progress",
+      priority: 1,
+      // High priority
+      archived: false,
+      createdAt: /* @__PURE__ */ new Date(),
+      updatedAt: /* @__PURE__ */ new Date()
+    };
+    const sampleTask2 = {
+      id: "task-2",
+      projectId: "project-1",
+      title: "Implement Task Management",
+      description: "Create task management module",
+      status: "todo",
+      priority: 2,
+      // Medium priority
+      archived: false,
+      createdAt: /* @__PURE__ */ new Date(),
+      updatedAt: /* @__PURE__ */ new Date()
+    };
+    const sampleProject = {
+      id: "project-1",
+      name: "Sample Project",
+      status: "planned",
+      priority: "medium",
+      assetIds: ["asset-1"],
+      taskIds: ["task-1", "task-2"],
+      archived: false
+    };
+    await ProjectRepository_default.create(sampleProject);
+    console.log("Project created:", sampleProject);
+    const createdTask1 = await TaskRepository_default.create(sampleTask1);
+    console.log("Created task 1:", createdTask1);
+    const createdTask2 = await TaskRepository_default.create(sampleTask2);
+    console.log("Created task 2:", createdTask2);
+    const dbTask1 = await TaskRepository_default.get("task-1");
+    console.log("Task 1 from DB:", dbTask1);
+    const dbTask2 = await TaskRepository_default.get("task-2");
+    console.log("Task 2 from DB:", dbTask2);
     const retrievedAsset = await AssetRepository_default.get("asset-1");
     console.log("Retrieved asset:", retrievedAsset);
-    store_default.updateState({ assets: [sampleAsset] });
+    const tasks = await TaskRepository_default.list("project-1");
+    console.log("Retrieved tasks:", tasks);
+    console.log("Task IDs in project:", sampleProject.taskIds);
+    console.log("Task IDs in repository:", tasks.map((t) => t.id));
+    await ProjectRepository_default.update({
+      ...sampleProject,
+      taskIds: tasks.map((t) => t.id)
+    });
+    console.log("Project updated with task IDs");
+    store_default.updateState({
+      assets: [sampleAsset],
+      projects: [sampleProject],
+      tasks
+    });
     console.log("Store updated:", store_default.getState());
   } catch (error) {
     console.error("Application startup failed:", error);
   }
 }
-main();
+new Dashboard("dashboard-container");
 new AssetViewer("assets-container");
+new ProjectViewer("project-container");
+main().then(() => {
+  const taskContainer = document.getElementById("task-container");
+  if (taskContainer) {
+    new TaskViewer_default(taskContainer, "project-1");
+  }
+});
 /*! Bundled license information:
 
 localforage/dist/localforage.js:
